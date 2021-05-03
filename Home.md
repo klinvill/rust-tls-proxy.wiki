@@ -11,3 +11,7 @@ Different use cases:
 1. Run both client and server on HTTPS port (proxies do not interfere).  
 2. Run client on HTTP port, use forward proxy with encryption, run server with HTTPS.  
 3. Run client on HTTP port (target ip server-proxy), run both proxies with encryption, run server with HTTP.
+
+Running forward proxy:  
+Running reverse proxy:
+target/debug/rust_tls_proxy reverse --cert-chain /home/ubuntu/certs/server-router-cert.pem --key /home/ubuntu/certs/server-router-key.pem 172.40.17.10:8080
