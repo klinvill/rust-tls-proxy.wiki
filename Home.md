@@ -1,7 +1,13 @@
 Welcome to the rust-tls-proxy wiki!
 
-Defaults:
-Expect HTTP to use port 9980.
-Forward Proxy sends incoming 9980 to port 8080.
-Forward Proxy listens on 8080 and changes outgoing port to ??? if using encryption.
-Expect HTTPS to use port 9443.
+Defaults:  
+Expect HTTP to use port 9980.  
+Forward Proxy sends incoming 9980 to port 8080.  
+Forward Proxy listens on 8080 and changes outgoing port to 9443 (HTTPS port) if using encryption.  
+Expect HTTPS to use port 9443.  
+Server proxy redirects ...  
+
+Different use cases:
+1. Run both client and server on HTTPS port (proxies do not interfere).  
+2. Run client on HTTP port, use forward proxy with encryption, run server with HTTPS.  
+3. Run client on HTTP port (target ip server-proxy), run both proxies with encryption, run server with HTTP.
