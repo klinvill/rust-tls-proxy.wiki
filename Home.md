@@ -8,7 +8,7 @@ Expect HTTPS to use port 9443.
 Server proxy redirects ...  
 
 Different use cases:
-1. Run both client and server on HTTPS port (proxies do not interfere).  
+1. Run both client and server on HTTPS port (proxies do not interfere). Use the cert /home/ubuntu/certs/ca_cert.pem  
 2. Run client on HTTP port, use forward proxy with encryption, run server with HTTPS.  
 3. Run client on HTTP port (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
 
