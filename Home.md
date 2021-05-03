@@ -5,7 +5,7 @@ Expect HTTP to use port 9980.
 Forward Proxy sends incoming 9980 to port 8080.  
 Forward Proxy listens on 8080 and changes outgoing port to 9443 (HTTPS port) if using encryption.  
 Expect HTTPS to use port 9443.  
-Server proxy redirects ...  
+Server proxy redirects traffic to 170.40.17.19 (server's ip) and port 9443 to the proxy application port (8080). *Maybe confirm this.*
 
 Different use cases:
 1. Run both client and server on HTTPS port (proxies do not interfere). Use the cert /home/ubuntu/certs/ca_cert.pem  
