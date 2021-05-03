@@ -10,7 +10,10 @@ Server proxy redirects ...
 Different use cases:
 1. Run both client and server on HTTPS port (proxies do not interfere).  
 2. Run client on HTTP port, use forward proxy with encryption, run server with HTTPS.  
-3. Run client on HTTP port (target ip server-proxy), run both proxies with encryption, run server with HTTP.
+3. Run client on HTTP port (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
+
+What doesn't work:  
+Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
 
 Running forward proxy:
 sudo target/debug/rust_tls_proxy forward -e --root-cert /home/ubuntu/certs/ca_cert.pem
