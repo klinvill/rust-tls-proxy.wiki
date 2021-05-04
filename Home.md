@@ -8,9 +8,9 @@ Expect HTTPS to use port 9443.
 Server proxy redirects traffic to 170.40.17.19 (server's ip) and port 9443 to the proxy application port (8080). *Maybe confirm this.*
 
 Different use cases:
-1. Run both client and server on HTTPS port (proxies do not interfere). Use the cert /home/ubuntu/certs/ca_cert.pem  
-2. Run client on HTTP port, use forward proxy with encryption, run server with HTTPS.  
-3. Run client on HTTP port (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
+1. Run both client and server on HTTPS port (9443) (proxies do not interfere). Use the cert /home/ubuntu/certs/ca_cert.pem  
+2. Run client on HTTP port (9980), use forward proxy with encryption, run server with HTTPS.  
+3. Run client on HTTP port (9980) (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
 
 What doesn't work:  
 1. Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
