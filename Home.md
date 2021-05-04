@@ -13,10 +13,16 @@ Different use cases:
 3. Run client on HTTP port (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
 
 What doesn't work:  
-Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
+1. Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
 
 Running forward proxy:
 sudo target/debug/rust_tls_proxy forward -e --root-cert /home/ubuntu/certs/ca_cert.pem
 opening listener socket on 0.0.0.0:8080  
 Running reverse proxy:
 target/debug/rust_tls_proxy reverse --cert-chain /home/ubuntu/certs/server-router-cert.pem --key /home/ubuntu/certs/server-router-key.pem 172.40.17.10:8080  
+
+
+####Code: 
+The Rust code is as follows:
+1. io is asynchronous using tokio::io::poll_read / poll_write, which will not block the caller if the buffer is not ready. This is modified to only work with TcpStream and TlsStream.  
+2.  
