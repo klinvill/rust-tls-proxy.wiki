@@ -2,7 +2,7 @@ Welcome to the rust-tls-proxy wiki!
 
 Defaults:  
 Expect HTTP to use port 9980.  
-Forward Proxy sends incoming 9980 to port 8080.  
+Forward Proxy sends destination port 9980 (HTTP port) to port 8080 (using mangle table).  
 Forward Proxy listens on 8080 and changes outgoing port to 9443 (HTTPS port) if using encryption.  
 Expect HTTPS to use port 9443.  
 Server proxy redirects traffic to 170.40.17.19 (server's ip) and port 9443 to the proxy application port (8080). *Maybe confirm this.*
@@ -22,7 +22,7 @@ Running reverse proxy:
 target/debug/rust_tls_proxy reverse --cert-chain /home/ubuntu/certs/server-router-cert.pem --key /home/ubuntu/certs/server-router-key.pem 172.40.17.10:8080  
 
 
-####Code: 
+#### Code: 
 The Rust code is as follows:
 1. io is asynchronous using tokio::io::poll_read / poll_write, which will not block the caller if the buffer is not ready. This is modified to only work with TcpStream and TlsStream.  
-2.  
+2.  Forward proxy changes destination port to reverse_proxy::HTTPS_PORT (port 9443). It also uses a transparent socket (I'm not sure what that means). If using encryption, the forward proxy creates a TlsStream and must verify that the domain name it is connecting to matches the certificate. It does not seem to have error handling / chaining for a failed TLS connection. The forward proxy uses tokio::spawn to create two "async" (threads): one for forwarding from client to server, and one from forwarding responses from server to client.
