@@ -18,10 +18,10 @@ There are an "example client" and "example forum" in examples/forum. Run them wi
 #### What doesn't work:  
 1. Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
 
-Running forward proxy:
+#### Running forward proxy:
 sudo target/debug/rust_tls_proxy forward -e --root-cert /home/ubuntu/certs/ca_cert.pem
 opening listener socket on 0.0.0.0:8080  
-Running reverse proxy:
+#### Running reverse proxy:
 target/debug/rust_tls_proxy reverse --cert-chain /home/ubuntu/certs/server-router-cert.pem --key /home/ubuntu/certs/server-router-key.pem 172.40.17.10:8080  
 
 
