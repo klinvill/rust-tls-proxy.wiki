@@ -1,13 +1,16 @@
 Welcome to the rust-tls-proxy wiki!
 
-Routing:  
+#### Routing:  
 * Expect HTTP to use port 9980.  
 * Client router sends destination port 9980 (HTTP port) to port 8080 (using mangle table).  
 * Forward Proxy (on client router) listens on 8080 and changes outgoing port to 9443 (HTTPS port) if using encryption.  
 * Reverse proxy sits on 170.40.17.19 and redirects traffic to 170.40.17.10 (server's ip) and port 9443 to the proxy application port (8080). There is no kernel-level redirection (iptables, mangle table, etc), so the reverse proxy will only activate if the client uses it as the destination address (where the reverse proxy's socket will listen).  
 * Expect server to use port 9443.  
 
-Different use cases:
+#### Test client and server: "forum" program
+There are an "example client" and "example forum" in examples/forum. Run them with no arguments with python3 to see the options. In HTTPS mode, it is possible but not advised to forego certificate verification (similar to --insecure on curl). This insecure mode is possible with example_client.py but not with the Rust proxies.
+
+#### Different use cases:
 1. Run both client and server on HTTPS port (9443) (proxies do not interfere). Use the cert /home/ubuntu/certs/ca_cert.pem  
 2. Run client on HTTP port (9980), use forward proxy with encryption, run server with HTTPS.  
 3. Run client on HTTP port (9980) (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
