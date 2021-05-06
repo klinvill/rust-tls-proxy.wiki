@@ -15,7 +15,7 @@ There are an "example client" and "example forum" in examples/forum. Run them wi
 2. Run client on HTTP port (9980), use forward proxy with encryption, run server with HTTPS.  
 3. Run client on HTTP port (9980) (destination ip server-proxy), run both proxies with encryption, run server with HTTP on port 9443.
 
-What doesn't work:  
+#### What doesn't work:  
 1. Running HTTP client (destination ip = reverse proxy), forward proxy with encryption, reverse proxy without encryption, and HTTPS server
 
 Running forward proxy:
